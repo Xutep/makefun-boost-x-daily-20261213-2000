@@ -40,6 +40,7 @@ const rows = posts.map((entry, index) => {
 
 const handles = [...new Set(rows.map((row) => row.handle.toLowerCase()))];
 if (handles.length !== 1) fail("every post must come from one X account");
+if (handles[0] === "makefunai") fail("posts must not be @makefunai's own");
 const ids = rows.map((row) => row.statusId);
 if (new Set(ids).size !== ids.length) fail("post ids must be distinct");
 
